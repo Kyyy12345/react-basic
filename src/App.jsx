@@ -1,4 +1,5 @@
-
+import style from './App.module.css';
+import n from './Nav.module.css';
 import './App.css'
 
 function a(props) {
@@ -43,21 +44,35 @@ function Comment(props) {
 }
 
 function Header(props) {
+  const style = {
+    h1: {
+      color: "blue",
+      textDecoration: "underline",
+    },
+    header : {
+      backgroundColor : "lightBlue"
+    }
+
+  }
+
   return (
-    <header>
-      <h1>WEB</h1>
+    <header style={style.header}>
+      <h1 style={style.h1}>WEB</h1>
       <p>{props.a}</p>
       World Wide Web!
     </header>
   )
 }
-function Nav() {
+function Nav(props) {
+  // console.log(props.list);
+ 
+  
   return (
     <nav>
-      <ul>
-        <li><a href='1.html'>HTML</a></li>
-        <li><a href='2.html'>CSS</a></li>
-        <li><a href='3.html'>JavaScript</a></li>
+      <ul className={n.link}>
+        {props.list && props.list.map((v, index) => {
+          return <li key={index}><a href="1.html">{v}</a></li>
+        })}
       </ul>
     </nav>
   )
@@ -73,12 +88,13 @@ function App() {
     date: "2026-06-29"
   };
 
-  
+
 
   return (
     <>
       <Header a={"react"}></Header>
       <Nav />
+      <Nav list={["html", "css", "js"]}></Nav>
       <Comment author={commentData.author}
         text={commentData.text}
         date={commentData.date} />
