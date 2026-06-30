@@ -1,6 +1,7 @@
-import style from './App.module.css';
+import styles from './App.module.css';
 import n from './Nav.module.css';
 import './App.css'
+import { useState } from 'react';
 
 function a(props) {
   console.log(props);
@@ -8,6 +9,8 @@ function a(props) {
 }
 
 function Avatar(props) {
+
+
   return (
     <>
       <img className="avatar"
@@ -44,20 +47,27 @@ function Comment(props) {
 }
 
 function Header(props) {
-  const style = {
+  const [state, setState] = useState(0)
+  const styles = {
     h1: {
       color: "blue",
       textDecoration: "underline",
     },
-    header : {
-      backgroundColor : "lightBlue"
+    header: {
+      backgroundColor: "lightBlue"
     }
 
   }
 
+
+
   return (
-    <header style={style.header}>
-      <h1 style={style.h1}>WEB</h1>
+    <header style={styles.header}>
+      <h1 style={styles.h1} onClick={(e) => {
+        setState(state + 1)
+        console.log(e);
+        
+      }}>WEB{state}</h1>
       <p>{props.a}</p>
       World Wide Web!
     </header>
@@ -65,20 +75,46 @@ function Header(props) {
 }
 function Nav(props) {
   // console.log(props.list);
- 
-  
+
+
   return (
     <nav>
       <ul className={n.link}>
         {props.list && props.list.map((v, index) => {
-          return <li key={index}><a href="1.html">{v}</a></li>
+          return <li key={index}>
+            <a href="1.html">{v}</a>
+            <button onClick={() => {
+              props.remove(i)
+            }}>삭제</button>
+          </li>
         })}
       </ul>
+
     </nav>
   )
 }
 
 function App() {
+
+
+
+  const [list, setList] = useState(["1", "2", "3"])
+
+  const remove = (index) => {
+    list.splice(index, i)
+    const list2 = [...list]
+    setList(list2)
+  }
+
+  const append = () => {
+    // let num = Math.random()
+    // list.push(num)
+    // const list2 = [...list]
+    // console.log(list);
+    // setList(list2)
+    setList([...list, Math.random()])
+  }
+
   const commentData = {
     author: {
       name: "Choi",
@@ -92,12 +128,19 @@ function App() {
 
   return (
     <>
-      <Header a={"react"}></Header>
+
+      <Header a={"react"}>
+
+      </Header>
+      <button onClick={append}>추가</button>
       <Nav />
       <Nav list={["html", "css", "js"]}></Nav>
+      <Nav list={list}></Nav>
       <Comment author={commentData.author}
         text={commentData.text}
         date={commentData.date} />
+
+
     </>
   )
 }
