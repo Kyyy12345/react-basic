@@ -1,7 +1,7 @@
 import styles from './App.module.css';
 import n from './Nav.module.css';
 import './App.css'
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 function a(props) {
   console.log(props);
@@ -46,6 +46,23 @@ function Comment(props) {
   )
 }
 
+function Counter() {
+  const [count, setCount] = useState(0);
+  const onClick = () => {
+    setCount(count + 1);
+  }
+  console.log(`Counter 컴포넌트가 생성되거나 state가 변경되어 렌더링 될 때마다 실행`);
+  useEffect(() => {
+    console.log(`Counter 컴포넌트가 생성 될 때만 실행`);
+  }, [count]);
+  return (
+    <div>
+      <h1>{count}</h1>
+      <button onClick={onClick}>Click</button>
+    </div>
+  )
+}
+
 function Header(props) {
   const [state, setState] = useState(0)
   const styles = {
@@ -66,7 +83,7 @@ function Header(props) {
       <h1 style={styles.h1} onClick={(e) => {
         setState(state + 1)
         console.log(e);
-        
+
       }}>WEB{state}</h1>
       <p>{props.a}</p>
       World Wide Web!
@@ -139,7 +156,7 @@ function App() {
       <Comment author={commentData.author}
         text={commentData.text}
         date={commentData.date} />
-
+      <Counter/>
 
     </>
   )
