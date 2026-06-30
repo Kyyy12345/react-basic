@@ -2,6 +2,7 @@ import styles from './App.module.css';
 import n from './Nav.module.css';
 import './App.css'
 import { useEffect, useState } from 'react';
+import Weather from './Weather';
 
 function a(props) {
   console.log(props);
@@ -157,7 +158,7 @@ function App() {
         text={commentData.text}
         date={commentData.date} />
       <Counter/>
-
+      <Weather/>
     </>
   )
 }

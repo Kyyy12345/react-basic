@@ -11,8 +11,12 @@
             const place = data.name
             const temp = data.main.temp
             const icon = data.weather[0].icon
-            const div = document.querySelector('div')
-            div.innerHTML += `${temp}<br>${place}<br><img src="https://openweathermap.org/img/wn/${icon}@2x.png">`
+            // const div = document.querySelector('div')
+            // div.innerHTML += `${temp}<br>${place}<br><img src="https://openweathermap.org/img/wn/${icon}@2x.png">`
+        
+
+        
+        
         }
 
         navigator.geolocation.getCurrentPosition((pos) => {
