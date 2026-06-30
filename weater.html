@@ -1,11 +1,18 @@
 <body>
+    <div>
+
+    </div>
     <script>
         const get = async (lat, lng) => {
             const url = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lng}&units=metric&appid=6edee3c2aa182bc44d18ccb204c98a31`
             const res = await fetch(url)
             const data = await res.json()
             // 온도, 장소(ex부산), 날씨 아이콘
-            console.log(data)
+            const place = data.name
+            const temp = data.main.temp
+            const icon = data.weather[0].icon
+            const div = document.querySelector('div')
+            div.innerHTML += `${temp}<br>${place}<br><img src="https://openweathermap.org/img/wn/${icon}@2x.png">`
         }
 
         navigator.geolocation.getCurrentPosition((pos) => {
